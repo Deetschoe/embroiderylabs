@@ -257,14 +257,15 @@
       reader.readAsArrayBuffer(file);
     });
   }
-  /* A link from the design feed: app.html?design=<id> fetches designs/<id>.embroidr and opens it in a tab of
+  /* A link from the design feed: app.html?design=<id> fetches designs/<id>.embroidr (or designs/samples/<id>.embroidr) and opens it in a tab of
      its own. The address is cleaned afterwards, so a reload does not open it a second time. */
   function openFromLink() {
     var m = /[?&]design=([a-z0-9-]{1,60})(?:&|$)/.exec(window.location.search || '');
     if (!m || !window.fetch) return !!m;
     var id = m[1];
     try { window.history.replaceState(null, '', window.location.pathname); } catch (e) { /* file:// */ }
-    fetch('designs/' + id + '.embroidr', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('missing'); return r.json(); }).then(function (data) {
+    var get = function (dir) { return fetch(dir + id + '.embroidr', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('missing'); return r.json(); }); };
+    get('designs/').then(null, function () { return get('designs/samples/'); }).then(function (data) {
       var doc = data && typeof data === 'object' ? (data.doc && typeof data.doc === 'object' ? data.doc : data) : null;
       if (!doc || !Array.isArray(doc.objects)) throw new Error('not a design');
       if (Editor.Mockup && Editor.Mockup.isOpen()) Editor.Mockup.close();

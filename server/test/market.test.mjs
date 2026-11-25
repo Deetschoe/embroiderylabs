@@ -282,6 +282,78 @@ test('the list: new and top, tags, search, pages; private designs are not listed
   }
 });
 
+test('trending: stars from the last 7 days, then all-time stars, then newest; unstar drops out; pages', opts, async () => {
+  const app = await marketApp();
+  const DAY = 24 * 3600 * 1000;
+  const old = await app.publish('ann', { title: 'Old favourite' });
+  const fresh = await app.publish('ann', { title: 'Fresh' });
+  const quiet = await app.publish('bob', { title: 'Quiet' });
+  const tie = await app.publish('cat', { title: 'Tie' });
+  // Old favourite: 2 stars, 8 days ago (outside the window).
+  await app.call('POST', '/api/market/' + old.id + '/star', 'bob');
+  await app.call('POST', '/api/market/' + old.id + '/star', 'cat');
+  app.clock.t += 8 * DAY;
+  // This week: Fresh gets 1 from bob, Tie gets 1 from ann; Old favourite gets nothing new.
+  await app.call('POST', '/api/market/' + fresh.id + '/star', 'bob');
+  await app.call('POST', '/api/market/' + tie.id + '/star', 'ann');
+
+  const titles = async (q, who) => (await app.call('GET', '/api/market?sort=trending' + (q || ''), who || null)).data.items.map(i => i.title);
+  // Fresh and Tie both have 1 this week and 1 all time: newest (Tie) first. Old favourite has 2 all-time
+  // stars but none this week, so it leads the rest; Quiet (0 and 0) is last.
+  assert.deepEqual(await titles(), ['Tie', 'Fresh', 'Old favourite', 'Quiet']);
+
+  // A second star this week puts Fresh on top.
+  await app.call('POST', '/api/market/' + fresh.id + '/star', 'cat');
+  assert.deepEqual(await titles(), ['Fresh', 'Tie', 'Old favourite', 'Quiet']);
+
+  // Exactly 7 days after a star it still counts; a moment later it does not.
+  const r0 = await app.call('GET', '/api/market?sort=trending&limit=1', null);
+  assert.equal(r0.data.items[0].title, 'Fresh');
+  app.clock.t += 7 * DAY - 1000;
+  assert.deepEqual(await titles(), ['Fresh', 'Tie', 'Old favourite', 'Quiet'], 'the newest stars are still inside the window');
+  app.clock.t += 2 * DAY;
+  // All window stars are gone now: all-time stars decide (Fresh and Old favourite have 2, Fresh is newer).
+  assert.deepEqual(await titles(), ['Fresh', 'Old favourite', 'Tie', 'Quiet']);
+
+  // An unstar this week takes the trending star back.
+  await app.call('POST', '/api/market/' + quiet.id + '/star', 'ann');
+  assert.deepEqual(await titles(), ['Quiet', 'Fresh', 'Old favourite', 'Tie']);
+  await app.call('DELETE', '/api/market/' + quiet.id + '/star', 'ann');
+  assert.deepEqual(await titles(), ['Fresh', 'Old favourite', 'Tie', 'Quiet'], 'unstar drops it out');
+
+  // Tag filter and search work with trending.
+  assert.deepEqual(await titles('&q=quiet'), ['Quiet']);
+
+  // Pages: every design once, in the same order as one big page, even when the clock moves on
+  // between pages (the window is fixed by the first page).
+  for (let i = 0; i < 6; i++) await app.publish('ann', { title: 'Extra ' + i });
+  const extra = (await app.call('GET', '/api/market?sort=new&limit=6', null)).data.items;
+  await app.call('POST', '/api/market/' + extra[3].id + '/star', 'bob');
+  await app.call('POST', '/api/market/' + extra[3].id + '/star', 'cat');
+  await app.call('POST', '/api/market/' + extra[5].id + '/star', 'bob');
+  const all = (await app.call('GET', '/api/market?sort=trending', null)).data.items.map(i => i.id);
+  assert.equal(all.length, 10);
+  assert.equal(all[0], extra[3].id);
+  assert.equal(all[1], extra[5].id);
+  const seen = [];
+  let cursor = '';
+  for (let page = 0; page < 20; page++) {
+    const r = await app.call('GET', '/api/market?sort=trending&limit=3' + (cursor ? '&cursor=' + encodeURIComponent(cursor) : ''), null);
+    assert.equal(r.status, 200);
+    seen.push(...r.data.items.map(i => i.id));
+    if (!r.data.next) break;
+    cursor = r.data.next;
+    app.clock.t += 8 * DAY;
+  }
+  assert.deepEqual(seen, all, 'pages continue the same order, no repeats, none missed');
+
+  // A trending cursor must carry its window; a cursor from another sort is refused.
+  const newCursor = Buffer.from(JSON.stringify({ c: 1, i: 'x' })).toString('base64url');
+  const r = await app.call('GET', '/api/market?sort=trending&cursor=' + newCursor, null);
+  assert.equal(r.status, 400);
+  assert.equal(r.data.error, 'bad_cursor');
+});
+
 test('one design: item, file and picture follow mode and visibility', opts, async () => {
   const app = await marketApp();
   const free = await app.publish('ann', { title: 'Free bee', mode: 'free' });

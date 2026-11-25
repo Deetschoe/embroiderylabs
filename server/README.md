@@ -86,7 +86,7 @@ No real money moves: selling for money is not built ("coming soon" in the site).
 
 | Method and path | Body | Answer |
 |---|---|---|
-| `GET /api/market?sort=new\|top&tag=&q=&cursor=&limit=` | | `{ items: [Item], next }` (public designs; `next` is the cursor for the next page, 24 per page, at most 48) |
+| `GET /api/market?sort=trending\|new\|top&tag=&q=&cursor=&limit=` | | `{ items: [Item], next }` (public designs; `next` is the cursor for the next page, 24 per page, at most 48). `new` (the default): newest first. `top`: most stars of all time. `trending`: most stars given in the last 7 days (current stars, so an unstar takes one back), then all-time stars, then newest; designs without stars this week follow. The 7 days are fixed by the first page and kept in the cursor |
 | `POST /api/market` | `{ title, description, tags, mode, priceKeys, visibility, payload, thumb }` | `201` Item |
 | `GET /api/market/:id` | | Item |
 | `PATCH /api/market/:id` | any of `{ title, description, tags, mode, priceKeys, visibility }` | Item (owner only: `403 not_owner`) |

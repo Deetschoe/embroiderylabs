@@ -242,7 +242,7 @@ async function market(request, env, deps, id, sub) {
   const m = request.method;
   const base = new URL(request.url).origin;
   if (!id) {
-    if (m === 'GET') return json(await Market.list(D, await viewerId(request, env, deps), new URL(request.url).searchParams, base));
+    if (m === 'GET') return json(await Market.list(D, await viewerId(request, env, deps), new URL(request.url).searchParams, base, deps.now()));
     if (m === 'POST') {
       const u = await marketUser(request, env, deps);
       return json(await Market.publish(env, D, u, await readJson(request, LIMITS.market), deps.now(), base), 201);

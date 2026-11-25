@@ -949,11 +949,129 @@
         push(geom, style, n); report.fills++;
       });
     });
+    list = widen(list, H);
+    if (!opts.keepHidden) list = trimHidden(list, H);
     var after = {};
     list.forEach(function (o) { after[o.style.color] = 1; });
     report.colors.after = Object.keys(after).length;
     list.total = total;
     return list;
+  }
+
+  /* ---------- 8. hidden parts: a fill is not sewn where a fill painted above it covers it ----------
+     Drawings stack shapes (a face over hair, an eye over a face). Sewn as drawn, every layer is stitched in
+     full and the thread piles up where they overlap (puckering, broken needles). Each fill keeps only what
+     shows, plus UNDERLAP mm under the shapes in front so no gap opens when the fabric pulls in. Lines (satin
+     outlines, running stitch) are never trimmed and never trim. A fill that is wholly hidden is dropped. */
+  var UNDERLAP = 0.4;
+  var GROW = [[0, 0]];
+  for (var gi = 0; gi < 8; gi++) GROW.push([Math.cos(gi * Math.PI / 4) * UNDERLAP, Math.sin(gi * Math.PI / 4) * UNDERLAP]);
+  function geomRings(geom) {
+    if (geom.type === 'polygon') return [geom.pts];
+    if (geom.type === 'path') return geom.rings;
+    return null;
+  }
+  function mpOf(geom) {                                    /* the filled area as polygon-clipping input */
+    var rings = geomRings(geom);
+    if (!rings) return null;
+    if (rings.length === 1) return [[closeRing(rings[0])]];
+    var IR = indexRings(rings), out = [];
+    IR.forEach(function (r) { if ((r.depth & 1) === 0) out.push([closeRing(r.pts)]); });
+    var PC = window.polygonClipping, filled = out.length ? PC.union.apply(null, out) : [];
+    IR.forEach(function (r) { if (r.depth & 1) filled = PC.difference(filled, [[closeRing(r.pts)]]); });
+    return filled;
+  }
+  /* the strip a satin line covers, as polygon-clipping input: a quad per segment and an octagon per corner.
+     Running and bean lines are too thin to hide anything. */
+  function bandOf(geom, style, sides) {
+    if (style.lineType !== 'satin' || !(style.lineWidth >= 1)) return null;
+    var h = style.lineWidth / 2, n = sides || 8, runs;
+    if (geom.type === 'line') runs = [[[geom.x1, geom.y1], [geom.x2, geom.y2]]];
+    else if (geom.type === 'pen') runs = [geom.closed ? closeRing(geom.pts) : geom.pts];
+    else { runs = geomRings(geom); if (!runs) return null; runs = runs.map(closeRing); }
+    /* points closer than an eighth of the width add nothing but slivers, and polygon-clipping's sweep can
+       lose a segment among them: thin them out and snap to 1/1000 mm */
+    var parts = [], Q = function (v) { return Math.round(v * 1000) / 1000; }, step = style.lineWidth / 8;
+    runs = runs.map(function (src) {
+      var r = [];
+      src.forEach(function (p, i) { var l = r[r.length - 1]; if (!l || i === src.length - 1 || Math.hypot(p[0] - l[0], p[1] - l[1]) >= step) r.push([Q(p[0]), Q(p[1])]); });
+      return r;
+    });
+    runs.forEach(function (r) {
+      for (var k = 0; k < r.length; k++) {
+        var p = r[k], oct = [];
+        for (var a = 0; a < n; a++) oct.push([Q(p[0] + Math.cos(a * 2 * Math.PI / n) * h), Q(p[1] + Math.sin(a * 2 * Math.PI / n) * h)]);
+        parts.push([closeRing(oct)]);
+        if (k + 1 < r.length) {
+          var q = r[k + 1], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy);
+          if (L < 1e-6) continue;
+          var nx = -dy / L * h, ny = dx / L * h;
+          parts.push([closeRing([[Q(p[0] + nx), Q(p[1] + ny)], [Q(q[0] + nx), Q(q[1] + ny)], [Q(q[0] - nx), Q(q[1] - ny)], [Q(p[0] - nx), Q(p[1] - ny)]])]);
+        }
+      }
+    });
+    return parts.length ? window.polygonClipping.union.apply(null, parts) : null;
+  }
+  function closeRing(r) { var a = r[0], b = r[r.length - 1]; return a[0] === b[0] && a[1] === b[1] ? r : r.concat([a]); }
+  function shift(mp, d) { return mp.map(function (poly) { return poly.map(function (ring) { return ring.map(function (p) { return [p[0] + d[0], p[1] + d[1]]; }); }); }); }
+  function mpBox(mp) {
+    var b = { x0: Infinity, y0: Infinity, x1: -Infinity, y1: -Infinity };
+    mp.forEach(function (poly) { var c = bboxOf(poly[0]); b.x0 = Math.min(b.x0, c.x0); b.y0 = Math.min(b.y0, c.y0); b.x1 = Math.max(b.x1, c.x1); b.y1 = Math.max(b.y1, c.y1); });
+    return b;
+  }
+  function mpArea(mp) { var a = 0; mp.forEach(function (poly) { poly.forEach(function (r, k) { a += (k ? -1 : 1) * Math.abs(G.area(r)); }); }); return a; }
+  /* A stroke wider than a satin can sew (the engine splits its stitches) is a shape: filled in its own thread. */
+  var SATIN_MAX = 7;
+  function widen(list, H) {
+    H.widened = 0;
+    if (!window.polygonClipping) return list;
+    return list.map(function (o) {
+      var st = o.style;
+      if (st.paint !== 'line' || st.lineType !== 'satin' || !(st.lineWidth > SATIN_MAX)) return o;
+      var rings = [];
+      try { (bandOf(o.geom, st, 24) || []).forEach(function (poly) { poly.forEach(function (r) { r = ringOf(r); if (r.length >= 3) rings.push(r); }); }); } catch (e) { return o; }
+      if (!rings.length || pointsIn(rings) > M.MAX_POINTS || rings.length > MAX_RINGS) return o;
+      H.widened++;
+      return { geom: rings.length === 1 ? { type: 'polygon', pts: rings[0] } : { type: 'path', rings: rings, fillRule: 'evenodd' }, style: { color: st.color, paint: 'fill', name: st.name } };
+    });
+  }
+  function trimHidden(list, H) {
+    var PC = window.polygonClipping;
+    H.trimmed = 0; H.hidden = 0;
+    if (!PC || list.length < 2) return list;
+    var fills = list.map(function (o) {
+      try {
+        var mp = o.style.paint === 'line' ? bandOf(o.geom, o.style) : mpOf(o.geom);
+        return mp && mp.length ? { mp: mp, bb: mpBox(mp), line: o.style.paint === 'line' } : null;
+      } catch (e) { return null; }
+    });
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var o = list[i], me = fills[i];
+      if (!me || me.line) { out.push(o); continue; }
+      var above = [];
+      for (var j = i + 1; j < list.length; j++) if (fills[j] && boxHit(fills[j].bb, me.bb)) above.push(fills[j].mp);
+      if (!above.length) { out.push(o); continue; }
+      var shown, kept;
+      try {
+        shown = PC.difference.apply(null, [me.mp].concat(above));
+        if (!shown.length || mpArea(shown) < SPECK) { H.hidden++; continue; }
+        if (mpArea(me.mp) - mpArea(shown) < 0.05) { out.push(o); continue; }           /* nothing really covered */
+        kept = PC.intersection(me.mp, PC.union.apply(null, GROW.map(function (d) { return shift(shown, d); })));
+      } catch (e) { out.push(o); continue; }
+      var rings = [];
+      kept.forEach(function (poly) {                     /* the same rules as step 5: no specks, no pinholes */
+        var outer = ringOf(poly[0]);
+        if (outer.length < 3 || Math.abs(G.area(outer)) < SPECK) return;
+        rings.push(outer);
+        poly.slice(1).forEach(function (r) { r = ringOf(r); if (r.length >= 3 && Math.abs(G.area(r)) >= SPECK / 2) rings.push(r); });
+      });
+      if (!rings.length) { H.hidden++; continue; }
+      if (pointsIn(rings) > M.MAX_POINTS || rings.length > MAX_RINGS) { out.push(o); continue; }   /* too big to redo: sewn as drawn */
+      out.push({ geom: rings.length === 1 ? { type: 'polygon', pts: rings[0] } : { type: 'path', rings: rings, fillRule: 'evenodd' }, style: o.style });
+      H.trimmed++;
+    }
+    return out;
   }
 
   /* ---------- public ---------------------------------------------------------------------- */

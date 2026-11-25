@@ -6,7 +6,7 @@
  *
  * Proves, with real clicks where it matters:
  *   - market.html seeds itself from designs/index.json: the starter designs belong to @embroidr, two cost keys,
- *     one is show only; the demo note and the wallet show; sort Top, a tag and search filter the grid;
+ *     one is show only; the demo note and the wallet show; Trending is the default sort; sort Top, a tag and search filter the grid;
  *   - star / unstar change the count and stick; your own design cannot be starred;
  *   - unlock with keys spends them and opens the design; a dearer one says "not enough keys" in the sheet;
  *     a show-only file is never handed out;
@@ -119,7 +119,7 @@ async function chrome(debugPort) {
     ok(await ev('return MarketAPI.demo === true'), 'with apiBase null the demo backend is used');
     ok(await ev('return !document.getElementById("mk-demo").hidden && /Demo — saved on this device until sign-in is switched on\\./.test(document.getElementById("mk-demo").textContent)'), 'the demo note shows');
     const seeded = await ev('var r = await MarketAPI.list({ sort: "new" }); return r.items.map(function (i) { return [i.id, i.owner.handle, i.mode, i.priceKeys]; });');
-    const house = seeded.filter(s => s[1] === 'embroidr');
+    const house = seeded.filter(s => s[1] === 'embroidr' && !/^(anime|flower|school)-\d/.test(s[0]));   /* the starters, not the samples */
     ok(house.length === 10 && house.filter(s => s[2] === 'keys').length === 2 && house.filter(s => s[2] === 'show').length === 1, 'the 10 starters are @embroidr: 2 for keys, 1 show only, the rest free');
     ok(await until('!document.getElementById("wallet").hidden'), 'the wallet strip shows');
     const w0 = await ev('return MarketAPI.wallet()');
@@ -143,6 +143,9 @@ async function chrome(debugPort) {
     ok(await ev('try { await MarketAPI.star("star-patch"); return false; } catch (e) { return e.code === "own-design"; }'), 'the backend refuses a star on your own design too');
 
     /* ---- 3. sort, tag, search */
+    ok(await ev('return document.querySelector(\'[data-sort="trending"]\').getAttribute("aria-pressed") === "true" && !/sort=/.test(location.search)'), 'Trending is the default sort');
+    const trend = await ev('var r = await MarketAPI.list({ sort: "trending" }); return r.items.map(function (i) { return i.id; });');
+    ok(trend[0] === 'star-patch' && trend.slice(1, 3).sort().join() === 'bee,sunflower', 'Trending puts the designs starred this week first (got ' + trend.slice(0, 3).join(', ') + ')');
     await c.clickSel('[data-sort="top"]');
     ok(await until('document.querySelector(".mk-card") && document.querySelector(".mk-card").getAttribute("data-id") === "anime-girl"'), 'Top puts the most-starred design first');
     await c.clickSel('[data-sort="new"]');
@@ -240,7 +243,7 @@ async function chrome(debugPort) {
     ok(await ev('try { await MarketAPI.get(' + JSON.stringify(pid) + '); return false; } catch (e) { return e.code === "not-found"; }'), 'and the design is gone');
     await c.goto(BASE + 'profile.html?u=embroidr');
     await until('document.querySelector(".graph svg")');
-    ok(await ev('return document.querySelectorAll(".mk-card").length === 10 && !document.querySelector(".pf-row")'), 'someone else\'s profile shows cards, no controls');
+    ok(await ev('return document.querySelectorAll(".mk-card").length >= 10 && !document.querySelector(".pf-row")'), 'someone else\'s profile shows cards, no controls');
 
     /* ---- 7. phone */
     await c.viewport(390, 844, true);

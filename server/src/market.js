@@ -149,49 +149,76 @@ export async function get(db, viewer, id, base) {
 }
 
 function encodeCursor(o) { return btoa(JSON.stringify(o)).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
-function decodeCursor(s) {
+function decodeCursor(s, sort) {
   try {
     const o = JSON.parse(atob(s.replace(/-/g, '+').replace(/_/g, '/')));
-    if (o && Number.isFinite(o.c) && typeof o.i === 'string' && (o.s === undefined || Number.isFinite(o.s))) return o;
+    const num = k => o[k] === undefined || Number.isFinite(o[k]);
+    if (o && Number.isFinite(o.c) && typeof o.i === 'string' && num('s') && num('a') && num('w') &&
+        (sort !== 'trending' || (Number.isFinite(o.s) && Number.isFinite(o.a) && Number.isFinite(o.w)))) return o;
   } catch (e) { /* fall through */ }
   throw new HttpError(400, 'bad_cursor', 'That page link is not valid.');
 }
 
-// GET /api/market?sort=new|top&tag=&q=&cursor=&limit= -> { items, next }
-export async function list(db, viewer, params, base) {
+export const SORTS = ['trending', 'new', 'top'];
+export const TRENDING_WINDOW_MS = 7 * 24 * 3600 * 1000;
+
+// GET /api/market?sort=trending|new|top&tag=&q=&cursor=&limit= -> { items, next }
+//   new       newest first
+//   top       most stars of all time, then newest
+//   trending  most stars given in the last 7 days (current stars only: an unstar takes it back), then
+//             most stars of all time, then newest. Designs with no stars this week follow, so the list
+//             is the whole marketplace. The 7 days are fixed by the first page and carried in the
+//             cursor, so later pages continue the same order.
+export async function list(db, viewer, params, base, nowMs) {
   viewer = viewer || '';
   const sort = params.get('sort') || 'new';
-  if (sort !== 'new' && sort !== 'top') throw new HttpError(400, 'bad_sort', 'Sort by new or top.');
+  if (!SORTS.includes(sort)) throw new HttpError(400, 'bad_sort', 'Sort by trending, new or top.');
   let limit = PAGE.size;
   if (params.get('limit')) {
     limit = Number(params.get('limit'));
     if (!Number.isInteger(limit) || limit < 1 || limit > PAGE.max) throw new HttpError(400, 'bad_limit', 'Ask for 1 to ' + PAGE.max + ' designs.');
   }
+  const cur = params.get('cursor');
+  const c = cur ? decodeCursor(cur, sort) : null;
   const where = ["i.visibility = 'public'"], binds = [viewer, viewer];
+  let from = ITEM_FROM, cols = ITEM_COLS, since = 0;
+  if (sort === 'trending') {
+    since = c ? c.w : (Number.isFinite(nowMs) ? nowMs : Date.now()) - TRENDING_WINDOW_MS;
+    // Stars per design since `since` (stars_recent: created_at, item_id).
+    from += 'LEFT JOIN (SELECT item_id, COUNT(*) AS n FROM stars WHERE created_at >= ? GROUP BY item_id) w ON w.item_id = i.id ';
+    cols += ', COALESCE(w.n, 0) AS week';
+    binds.push(since);
+  }
   const tag = cleanTag(params.get('tag') || '');
   if (tag) { where.push('instr(i.tags_key, ?) > 0'); binds.push(',' + tag.slice(0, MAX_TAG) + ','); }
   const q = (params.get('q') || '').replace(/[\u0000-\u001f\u007f]/g, ' ').trim().toLowerCase().slice(0, 60);
   if (q) { where.push("instr(lower(i.title || ' ' || i.description || ' ' || i.tags_key), ?) > 0"); binds.push(q); }
-  const cur = params.get('cursor');
-  if (cur) {
-    const c = decodeCursor(cur);
+  const after = '(i.created_at < ? OR (i.created_at = ? AND i.id < ?))';
+  if (c) {
     if (sort === 'new') {
-      where.push('(i.created_at < ? OR (i.created_at = ? AND i.id < ?))'); binds.push(c.c, c.c, c.i);
-    } else {
+      where.push(after); binds.push(c.c, c.c, c.i);
+    } else if (sort === 'top') {
       const s = Number(c.s) || 0;
-      where.push('(i.stars < ? OR (i.stars = ? AND (i.created_at < ? OR (i.created_at = ? AND i.id < ?))))');
+      where.push('(i.stars < ? OR (i.stars = ? AND ' + after + '))');
       binds.push(s, s, c.c, c.c, c.i);
+    } else {
+      where.push('(COALESCE(w.n, 0) < ? OR (COALESCE(w.n, 0) = ? AND (i.stars < ? OR (i.stars = ? AND ' + after + '))))');
+      binds.push(c.s, c.s, c.a, c.a, c.c, c.c, c.i);
     }
   }
-  const order = sort === 'new' ? 'i.created_at DESC, i.id DESC' : 'i.stars DESC, i.created_at DESC, i.id DESC';
-  const { results } = await db.prepare('SELECT ' + ITEM_COLS + ITEM_FROM + 'WHERE ' + where.join(' AND ') + ' ORDER BY ' + order + ' LIMIT ?')
+  const order = sort === 'new' ? 'i.created_at DESC, i.id DESC'
+    : sort === 'top' ? 'i.stars DESC, i.created_at DESC, i.id DESC'
+    : 'week DESC, i.stars DESC, i.created_at DESC, i.id DESC';
+  const { results } = await db.prepare('SELECT ' + cols + from + 'WHERE ' + where.join(' AND ') + ' ORDER BY ' + order + ' LIMIT ?')
     .bind(...binds, limit + 1).all();
   const rows = results || [];
   let next = null;
   if (rows.length > limit) {
     rows.length = limit;
     const last = rows[rows.length - 1];
-    next = encodeCursor(sort === 'new' ? { c: Number(last.created_at), i: last.id } : { s: Number(last.stars), c: Number(last.created_at), i: last.id });
+    next = encodeCursor(sort === 'new' ? { c: Number(last.created_at), i: last.id }
+      : sort === 'top' ? { s: Number(last.stars), c: Number(last.created_at), i: last.id }
+      : { w: since, s: Number(last.week), a: Number(last.stars), c: Number(last.created_at), i: last.id });
   }
   return { items: rows.map(r => toItem(r, viewer, base)), next };
 }

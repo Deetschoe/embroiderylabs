@@ -245,10 +245,29 @@ module.exports = function () {
 
   test('plain strokes still import as lines', async function () {
     var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><line x1="10" y1="10" x2="90" y2="10" stroke="#ff0000" stroke-width="2"/>'
-      + '<polyline points="10,50 50,90 90,50" fill="none" stroke="#0000ff" stroke-width="6"/><rect x="20" y="20" width="60" height="20" fill="none" stroke="#00aa00" stroke-width="1"/></svg>';
+      + '<polyline points="10,50 50,90 90,50" fill="none" stroke="#0000ff" stroke-width="4"/><rect x="20" y="20" width="60" height="20" fill="none" stroke="#00aa00" stroke-width="1"/></svg>';
     var r = await page.eval('return __T.parse(' + JSON.stringify(svg) + ');');
     t.deepEqual(r.objs.map(function (o) { return [o.type, o.paint]; }), [['line', 'line'], ['pen', 'line'], ['polygon', 'line']], 'objects');
     t.equal(r.report.lines, 3, 'report.lines');
+  });
+
+  test('a stroke wider than a satin can sew becomes a filled shape', async function () {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100"><polyline points="10,50 50,90 90,50" fill="none" stroke="#0000ff" stroke-width="12" stroke-linecap="round"/></svg>';
+    var r = await page.eval('return __T.parse(' + JSON.stringify(svg) + ');');
+    t.deepEqual(r.objs.map(function (o) { return [o.type, o.paint, o.color]; }), [['polygon', 'fill', '#0000FF']], 'one filled band');
+    t.equal(r.report.hygiene.widened, 1, 'hygiene.widened');
+  });
+
+  test('a shape hidden under later shapes is trimmed, a fully hidden one dropped', async function () {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">'
+      + '<rect x="10" y="10" width="80" height="80" fill="#ff0000"/><rect x="30" y="30" width="20" height="20" fill="#00aa00"/>'
+      + '<rect x="30" y="30" width="20" height="20" fill="#0000ff"/></svg>';
+    var r = await page.eval('return __T.parse(' + JSON.stringify(svg) + ');');
+    t.deepEqual(r.objs.map(function (o) { return o.color; }), ['#FF0000', '#0000FF'], 'the green square under the blue one is gone');
+    t.equal(r.objs[0].rings, 2, 'the red square has a hole where the blue one sits');
+    t.ok(r.report.hygiene.trimmed >= 1 && r.report.hygiene.hidden === 1, 'hygiene counts');
+    var kept = await page.eval('return __T.parse(' + JSON.stringify(svg) + ', { keepHidden: true }).objs.length;');
+    t.equal(kept, 3, 'keepHidden keeps every shape as drawn');
   });
 
   test('in the app: one undo step, the toast says background left out, and Keep background brings it back', async function () {

@@ -2,7 +2,7 @@
    EMBROIDERY LABS - js/market.js
    window.MarketUI: small pieces both market.html and profile.html use (avatar, mode chip, star button,
    wallet, error words), and the market page itself when #mk-grid is on the page:
-   sort New / Top, tag chips, search, a grid of cards, the detail sheet (?d=<id>), unlock with keys.
+   sort Trending (stars this week, the default) / New / Top, tag chips, search, a grid of cards, the detail sheet (?d=<id>), unlock with keys.
    Needs js/site.js (EL), js/market-rules.js, js/market-api.js. All text goes in with textContent.
    ========================================================================== */
 (function () {
@@ -156,14 +156,14 @@
   var grid = document.getElementById('mk-grid');
   if (!grid) return;
   var params = new URLSearchParams(window.location.search);
-  var state = { sort: params.get('sort') === 'top' ? 'top' : 'new', tag: (params.get('tag') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24), q: (params.get('q') || '').slice(0, 60), next: null, items: {}, me: null, seq: 0 };
+  var state = { sort: /^(new|top)$/.test(params.get('sort') || '') ? params.get('sort') : 'trending', tag: (params.get('tag') || '').toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 24), q: (params.get('q') || '').slice(0, 60), next: null, items: {}, me: null, seq: 0 };
   var more = document.getElementById('mk-more'), empty = document.getElementById('mk-empty'), qInput = document.getElementById('mk-q');
   var sheet = document.getElementById('mk-sheet'), sheetBody = document.getElementById('mk-sheet-body'), sheetLabel = document.getElementById('mk-sheet-label');
   var walletBox = document.getElementById('wallet');
 
   function syncUrl(extra) {
     var p = new URLSearchParams();
-    if (state.sort !== 'new') p.set('sort', state.sort);
+    if (state.sort !== 'trending') p.set('sort', state.sort);
     if (state.tag) p.set('tag', state.tag);
     if (state.q) p.set('q', state.q);
     if (extra) p.set('d', extra);

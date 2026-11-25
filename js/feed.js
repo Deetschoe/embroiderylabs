@@ -4,7 +4,8 @@
    (app.html?design=<id>), where it lands in a tab of its own, ready to change.
 
    Categories come from a design's "category" field when index.json has one, otherwise from its tags
-   (anime -> Anime, portrait -> People, flower -> Flowers, insect -> Bugs). A design that fits none still shows under All. */
+   (anime -> Anime, portrait -> People, flower -> Flowers, insect -> Bugs). A design that fits none still shows under All.
+   Designs marked "sample" (designs/samples/) are for the marketplace only and are not shown here. */
 (function () {
   'use strict';
   var list = document.getElementById('feed-list'), chips = document.getElementById('coll-chips'), empty = document.getElementById('feed-empty');
@@ -63,7 +64,7 @@
   }
 
   fetch('designs/index.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error('no feed'); return r.json(); }).then(function (data) {
-    var designs = data && Array.isArray(data.designs) ? data.designs.filter(function (d) { return d && /^[a-z0-9-]{1,60}$/.test(d.id) && typeof d.title === 'string'; }) : [];
+    var designs = data && Array.isArray(data.designs) ? data.designs.filter(function (d) { return d && !d.sample && /^[a-z0-9-]{1,60}$/.test(d.id) && typeof d.title === 'string'; }) : [];
     if (!designs.length) throw new Error('empty feed');
     designs.forEach(function (d) { d.cat = categoryOf(d); });
     var frag = document.createDocumentFragment(); designs.forEach(function (d) { frag.appendChild(card(d)); });

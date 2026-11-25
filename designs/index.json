@@ -202,6 +202,1158 @@
     "h": 180
    },
    "shapes": 94
+  },
+  {
+   "id": "anime-01-twin-bun-girl",
+   "title": "Twin bun girl",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-01-twin-bun-girl.embroidr",
+   "thumb": "designs/thumbs/anime-01-twin-bun-girl.webp",
+   "sample": true,
+   "stitches": 14401,
+   "colors": 6,
+   "stops": 27,
+   "minutes": 48.4,
+   "width": 64.8,
+   "height": 80.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 36
+  },
+  {
+   "id": "anime-02-headphone-boy",
+   "title": "Headphone boy",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-02-headphone-boy.embroidr",
+   "thumb": "designs/thumbs/anime-02-headphone-boy.webp",
+   "sample": true,
+   "stitches": 13637,
+   "colors": 8,
+   "stops": 23,
+   "minutes": 43.4,
+   "width": 64,
+   "height": 80.2,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 29
+  },
+  {
+   "id": "anime-03-magical-girl",
+   "title": "Magical girl",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-03-magical-girl.embroidr",
+   "thumb": "designs/thumbs/anime-03-magical-girl.webp",
+   "sample": true,
+   "stitches": 16055,
+   "colors": 7,
+   "stops": 30,
+   "minutes": 53.5,
+   "width": 79.4,
+   "height": 79.6,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 37
+  },
+  {
+   "id": "anime-04-cat-ear-girl",
+   "title": "Cat ear girl",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-04-cat-ear-girl.embroidr",
+   "thumb": "designs/thumbs/anime-04-cat-ear-girl.webp",
+   "sample": true,
+   "stitches": 13121,
+   "colors": 8,
+   "stops": 25,
+   "minutes": 44,
+   "width": 58.1,
+   "height": 80.2,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 32
+  },
+  {
+   "id": "anime-05-sleepy-pillow",
+   "title": "Sleepy pillow",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-05-sleepy-pillow.embroidr",
+   "thumb": "designs/thumbs/anime-05-sleepy-pillow.webp",
+   "sample": true,
+   "stitches": 13410,
+   "colors": 7,
+   "stops": 16,
+   "minutes": 37,
+   "width": 80.1,
+   "height": 79.6,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 24
+  },
+  {
+   "id": "anime-06-tiny-ninja",
+   "title": "Tiny ninja",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-06-tiny-ninja.embroidr",
+   "thumb": "designs/thumbs/anime-06-tiny-ninja.webp",
+   "sample": true,
+   "stitches": 13570,
+   "colors": 8,
+   "stops": 29,
+   "minutes": 48.5,
+   "width": 79.9,
+   "height": 74.8,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 34
+  },
+  {
+   "id": "anime-07-samurai-cat",
+   "title": "Samurai cat",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-07-samurai-cat.embroidr",
+   "thumb": "designs/thumbs/anime-07-samurai-cat.webp",
+   "sample": true,
+   "stitches": 15778,
+   "colors": 8,
+   "stops": 31,
+   "minutes": 55.1,
+   "width": 75.5,
+   "height": 80.2,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 46
+  },
+  {
+   "id": "anime-08-kitsune-mask",
+   "title": "Kitsune mask",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-08-kitsune-mask.embroidr",
+   "thumb": "designs/thumbs/anime-08-kitsune-mask.webp",
+   "sample": true,
+   "stitches": 10024,
+   "colors": 5,
+   "stops": 16,
+   "minutes": 31.8,
+   "width": 80.6,
+   "height": 78.1,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 27
+  },
+  {
+   "id": "anime-09-happy-onigiri",
+   "title": "Happy onigiri",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-09-happy-onigiri.embroidr",
+   "thumb": "designs/thumbs/anime-09-happy-onigiri.webp",
+   "sample": true,
+   "stitches": 9707,
+   "colors": 6,
+   "stops": 11,
+   "minutes": 26.7,
+   "width": 79.2,
+   "height": 74.6,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 18
+  },
+  {
+   "id": "anime-10-boba-buddy",
+   "title": "Boba buddy",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-10-boba-buddy.embroidr",
+   "thumb": "designs/thumbs/anime-10-boba-buddy.webp",
+   "sample": true,
+   "stitches": 9164,
+   "colors": 7,
+   "stops": 14,
+   "minutes": 28.5,
+   "width": 72.2,
+   "height": 80.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 22
+  },
+  {
+   "id": "anime-11-ramen-bowl",
+   "title": "Ramen bowl",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-11-ramen-bowl.embroidr",
+   "thumb": "designs/thumbs/anime-11-ramen-bowl.webp",
+   "sample": true,
+   "stitches": 10932,
+   "colors": 8,
+   "stops": 27,
+   "minutes": 41.7,
+   "width": 72.7,
+   "height": 80.2,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 32
+  },
+  {
+   "id": "anime-12-sakura-spirit",
+   "title": "Sakura spirit",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-12-sakura-spirit.embroidr",
+   "thumb": "designs/thumbs/anime-12-sakura-spirit.webp",
+   "sample": true,
+   "stitches": 14808,
+   "colors": 8,
+   "stops": 51,
+   "minutes": 70.2,
+   "width": 75,
+   "height": 79.7,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 59
+  },
+  {
+   "id": "anime-13-mecha-bot",
+   "title": "Mecha bot",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-13-mecha-bot.embroidr",
+   "thumb": "designs/thumbs/anime-13-mecha-bot.webp",
+   "sample": true,
+   "stitches": 12116,
+   "colors": 8,
+   "stops": 21,
+   "minutes": 39.1,
+   "width": 78.6,
+   "height": 80.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 28
+  },
+  {
+   "id": "anime-14-obake-ghost",
+   "title": "Obake ghost",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-14-obake-ghost.embroidr",
+   "thumb": "designs/thumbs/anime-14-obake-ghost.webp",
+   "sample": true,
+   "stitches": 10531,
+   "colors": 8,
+   "stops": 17,
+   "minutes": 33.2,
+   "width": 80.5,
+   "height": 71.9,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 24
+  },
+  {
+   "id": "anime-15-lucky-cat",
+   "title": "Lucky cat",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-15-lucky-cat.embroidr",
+   "thumb": "designs/thumbs/anime-15-lucky-cat.webp",
+   "sample": true,
+   "stitches": 14566,
+   "colors": 7,
+   "stops": 29,
+   "minutes": 51.1,
+   "width": 62.8,
+   "height": 80.2,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 43
+  },
+  {
+   "id": "anime-16-baby-dragon",
+   "title": "Baby dragon",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-16-baby-dragon.embroidr",
+   "thumb": "designs/thumbs/anime-16-baby-dragon.webp",
+   "sample": true,
+   "stitches": 12757,
+   "colors": 8,
+   "stops": 27,
+   "minutes": 46.8,
+   "width": 78.6,
+   "height": 80.2,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 39
+  },
+  {
+   "id": "anime-17-bunny-hood-kid",
+   "title": "Bunny hood kid",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-17-bunny-hood-kid.embroidr",
+   "thumb": "designs/thumbs/anime-17-bunny-hood-kid.webp",
+   "sample": true,
+   "stitches": 12666,
+   "colors": 9,
+   "stops": 27,
+   "minutes": 45.1,
+   "width": 60.2,
+   "height": 80.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 34
+  },
+  {
+   "id": "anime-18-lucky-daruma",
+   "title": "Lucky daruma",
+   "tags": [
+    "anime",
+    "cute"
+   ],
+   "file": "designs/samples/anime-18-lucky-daruma.embroidr",
+   "thumb": "designs/thumbs/anime-18-lucky-daruma.webp",
+   "sample": true,
+   "stitches": 12875,
+   "colors": 7,
+   "stops": 29,
+   "minutes": 47.1,
+   "width": 73.4,
+   "height": 80.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 32
+  },
+  {
+   "id": "flower-01-rose",
+   "title": "Rose",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-01-rose.embroidr",
+   "thumb": "designs/thumbs/flower-01-rose.webp",
+   "sample": true,
+   "stitches": 11595,
+   "colors": 7,
+   "stops": 44,
+   "minutes": 56.9,
+   "width": 80.5,
+   "height": 71.3,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 46
+  },
+  {
+   "id": "flower-02-peony",
+   "title": "Peony",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-02-peony.embroidr",
+   "thumb": "designs/thumbs/flower-02-peony.webp",
+   "sample": true,
+   "stitches": 13572,
+   "colors": 7,
+   "stops": 64,
+   "minutes": 77.4,
+   "width": 80.4,
+   "height": 67.7,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 67
+  },
+  {
+   "id": "flower-03-tulip-trio",
+   "title": "Tulip trio",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-03-tulip-trio.embroidr",
+   "thumb": "designs/thumbs/flower-03-tulip-trio.webp",
+   "sample": true,
+   "stitches": 7173,
+   "colors": 6,
+   "stops": 15,
+   "minutes": 24.9,
+   "width": 63.6,
+   "height": 79,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 17
+  },
+  {
+   "id": "flower-04-daisy-cluster",
+   "title": "Daisy cluster",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-04-daisy-cluster.embroidr",
+   "thumb": "designs/thumbs/flower-04-daisy-cluster.webp",
+   "sample": true,
+   "stitches": 16969,
+   "colors": 7,
+   "stops": 119,
+   "minutes": 134,
+   "width": 79.6,
+   "height": 79.3,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 122
+  },
+  {
+   "id": "flower-05-sunflower",
+   "title": "Sunflower",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-05-sunflower.embroidr",
+   "thumb": "designs/thumbs/flower-05-sunflower.webp",
+   "sample": true,
+   "stitches": 12547,
+   "colors": 8,
+   "stops": 41,
+   "minutes": 62,
+   "width": 61.2,
+   "height": 79.5,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 41
+  },
+  {
+   "id": "flower-06-lavender-sprigs",
+   "title": "Lavender sprigs",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-06-lavender-sprigs.embroidr",
+   "thumb": "designs/thumbs/flower-06-lavender-sprigs.webp",
+   "sample": true,
+   "stitches": 9127,
+   "colors": 7,
+   "stops": 117,
+   "minutes": 121.1,
+   "width": 57.8,
+   "height": 79,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 120
+  },
+  {
+   "id": "flower-07-cherry-blossom-branch",
+   "title": "Cherry blossom branch",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-07-cherry-blossom-branch.embroidr",
+   "thumb": "designs/thumbs/flower-07-cherry-blossom-branch.webp",
+   "sample": true,
+   "stitches": 11993,
+   "colors": 8,
+   "stops": 152,
+   "minutes": 153.1,
+   "width": 80.5,
+   "height": 74.1,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 158
+  },
+  {
+   "id": "flower-08-poppy",
+   "title": "Poppy",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-08-poppy.embroidr",
+   "thumb": "designs/thumbs/flower-08-poppy.webp",
+   "sample": true,
+   "stitches": 7705,
+   "colors": 7,
+   "stops": 23,
+   "minutes": 32.6,
+   "width": 60.3,
+   "height": 78.9,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 31
+  },
+  {
+   "id": "flower-09-hibiscus",
+   "title": "Hibiscus",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-09-hibiscus.embroidr",
+   "thumb": "designs/thumbs/flower-09-hibiscus.webp",
+   "sample": true,
+   "stitches": 10934,
+   "colors": 7,
+   "stops": 30,
+   "minutes": 45.6,
+   "width": 80.4,
+   "height": 75.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 40
+  },
+  {
+   "id": "flower-10-lily",
+   "title": "Lily",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-10-lily.embroidr",
+   "thumb": "designs/thumbs/flower-10-lily.webp",
+   "sample": true,
+   "stitches": 11983,
+   "colors": 8,
+   "stops": 36,
+   "minutes": 54.8,
+   "width": 68.6,
+   "height": 79.7,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 38
+  },
+  {
+   "id": "flower-11-camellia",
+   "title": "Camellia",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-11-camellia.embroidr",
+   "thumb": "designs/thumbs/flower-11-camellia.webp",
+   "sample": true,
+   "stitches": 12533,
+   "colors": 8,
+   "stops": 46,
+   "minutes": 62.7,
+   "width": 80.4,
+   "height": 78.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 68
+  },
+  {
+   "id": "flower-12-forget-me-not-bunch",
+   "title": "Forget me not bunch",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-12-forget-me-not-bunch.embroidr",
+   "thumb": "designs/thumbs/flower-12-forget-me-not-bunch.webp",
+   "sample": true,
+   "stitches": 15845,
+   "colors": 8,
+   "stops": 238,
+   "minutes": 237.6,
+   "width": 66.7,
+   "height": 79.5,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 263
+  },
+  {
+   "id": "flower-13-wildflower-bouquet",
+   "title": "Wildflower bouquet",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-13-wildflower-bouquet.embroidr",
+   "thumb": "designs/thumbs/flower-13-wildflower-bouquet.webp",
+   "sample": true,
+   "stitches": 7461,
+   "colors": 9,
+   "stops": 56,
+   "minutes": 63.3,
+   "width": 66.4,
+   "height": 79.3,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 74
+  },
+  {
+   "id": "flower-14-floral-wreath",
+   "title": "Floral wreath",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-14-floral-wreath.embroidr",
+   "thumb": "designs/thumbs/flower-14-floral-wreath.webp",
+   "sample": true,
+   "stitches": 13464,
+   "colors": 8,
+   "stops": 136,
+   "minutes": 143,
+   "width": 77.6,
+   "height": 79.7,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 136
+  },
+  {
+   "id": "flower-15-magnolia",
+   "title": "Magnolia",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-15-magnolia.embroidr",
+   "thumb": "designs/thumbs/flower-15-magnolia.webp",
+   "sample": true,
+   "stitches": 7382,
+   "colors": 7,
+   "stops": 38,
+   "minutes": 44.7,
+   "width": 80.6,
+   "height": 74.6,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 38
+  },
+  {
+   "id": "flower-16-iris",
+   "title": "Iris",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-16-iris.embroidr",
+   "thumb": "designs/thumbs/flower-16-iris.webp",
+   "sample": true,
+   "stitches": 8774,
+   "colors": 8,
+   "stops": 31,
+   "minutes": 41.6,
+   "width": 66,
+   "height": 79.6,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 34
+  },
+  {
+   "id": "flower-17-anemone-spray",
+   "title": "Anemone spray",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-17-anemone-spray.embroidr",
+   "thumb": "designs/thumbs/flower-17-anemone-spray.webp",
+   "sample": true,
+   "stitches": 10841,
+   "colors": 7,
+   "stops": 45,
+   "minutes": 57.2,
+   "width": 79.9,
+   "height": 79.8,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 51
+  },
+  {
+   "id": "flower-18-succulent-rosette",
+   "title": "Succulent rosette",
+   "tags": [
+    "flowers"
+   ],
+   "file": "designs/samples/flower-18-succulent-rosette.embroidr",
+   "thumb": "designs/thumbs/flower-18-succulent-rosette.webp",
+   "sample": true,
+   "stitches": 16602,
+   "colors": 5,
+   "stops": 162,
+   "minutes": 164.6,
+   "width": 80.1,
+   "height": 79.5,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 162
+  },
+  {
+   "id": "school-01-apple",
+   "title": "Apple",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-01-apple.embroidr",
+   "thumb": "designs/thumbs/school-01-apple.webp",
+   "sample": true,
+   "stitches": 8453,
+   "colors": 8,
+   "stops": 12,
+   "minutes": 24,
+   "width": 68,
+   "height": 80.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 13
+  },
+  {
+   "id": "school-02-pencil",
+   "title": "Pencil",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-02-pencil.embroidr",
+   "thumb": "designs/thumbs/school-02-pencil.webp",
+   "sample": true,
+   "stitches": 6874,
+   "colors": 8,
+   "stops": 15,
+   "minutes": 24.3,
+   "width": 80.2,
+   "height": 80.3,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 18
+  },
+  {
+   "id": "school-03-book-stack",
+   "title": "Book stack",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-03-book-stack.embroidr",
+   "thumb": "designs/thumbs/school-03-book-stack.webp",
+   "sample": true,
+   "stitches": 12785,
+   "colors": 8,
+   "stops": 22,
+   "minutes": 40,
+   "width": 80.4,
+   "height": 78.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 28
+  },
+  {
+   "id": "school-04-backpack",
+   "title": "Backpack",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-04-backpack.embroidr",
+   "thumb": "designs/thumbs/school-04-backpack.webp",
+   "sample": true,
+   "stitches": 12366,
+   "colors": 7,
+   "stops": 19,
+   "minutes": 36.9,
+   "width": 71.2,
+   "height": 80.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 23
+  },
+  {
+   "id": "school-05-school-bus",
+   "title": "School bus",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-05-school-bus.embroidr",
+   "thumb": "designs/thumbs/school-05-school-bus.webp",
+   "sample": true,
+   "stitches": 9139,
+   "colors": 7,
+   "stops": 20,
+   "minutes": 32.9,
+   "width": 79.3,
+   "height": 56.1,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 24
+  },
+  {
+   "id": "school-06-chalkboard",
+   "title": "Chalkboard",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-06-chalkboard.embroidr",
+   "thumb": "designs/thumbs/school-06-chalkboard.webp",
+   "sample": true,
+   "stitches": 13510,
+   "colors": 7,
+   "stops": 18,
+   "minutes": 38.1,
+   "width": 80.4,
+   "height": 77,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 23
+  },
+  {
+   "id": "school-07-graduation-cap",
+   "title": "Graduation cap",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-07-graduation-cap.embroidr",
+   "thumb": "designs/thumbs/school-07-graduation-cap.webp",
+   "sample": true,
+   "stitches": 8119,
+   "colors": 8,
+   "stops": 17,
+   "minutes": 28.1,
+   "width": 80,
+   "height": 71,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 24
+  },
+  {
+   "id": "school-08-globe",
+   "title": "Globe",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-08-globe.embroidr",
+   "thumb": "designs/thumbs/school-08-globe.webp",
+   "sample": true,
+   "stitches": 8430,
+   "colors": 6,
+   "stops": 12,
+   "minutes": 24.2,
+   "width": 65.8,
+   "height": 80.3,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 16
+  },
+  {
+   "id": "school-09-crayon-trio",
+   "title": "Crayon trio",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-09-crayon-trio.embroidr",
+   "thumb": "designs/thumbs/school-09-crayon-trio.webp",
+   "sample": true,
+   "stitches": 9263,
+   "colors": 9,
+   "stops": 30,
+   "minutes": 42.9,
+   "width": 80.4,
+   "height": 70.9,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 36
+  },
+  {
+   "id": "school-10-ruler-set",
+   "title": "Ruler set",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-10-ruler-set.embroidr",
+   "thumb": "designs/thumbs/school-10-ruler-set.webp",
+   "sample": true,
+   "stitches": 9916,
+   "colors": 5,
+   "stops": 7,
+   "minutes": 23.3,
+   "width": 80.4,
+   "height": 72.3,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 22
+  },
+  {
+   "id": "school-11-paint-palette",
+   "title": "Paint palette",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-11-paint-palette.embroidr",
+   "thumb": "designs/thumbs/school-11-paint-palette.webp",
+   "sample": true,
+   "stitches": 10052,
+   "colors": 8,
+   "stops": 20,
+   "minutes": 33.2,
+   "width": 80.4,
+   "height": 73.2,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 21
+  },
+  {
+   "id": "school-12-microscope",
+   "title": "Microscope",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-12-microscope.embroidr",
+   "thumb": "designs/thumbs/school-12-microscope.webp",
+   "sample": true,
+   "stitches": 7766,
+   "colors": 7,
+   "stops": 21,
+   "minutes": 30.7,
+   "width": 58.8,
+   "height": 80.5,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 23
+  },
+  {
+   "id": "school-13-calculator",
+   "title": "Calculator",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-13-calculator.embroidr",
+   "thumb": "designs/thumbs/school-13-calculator.webp",
+   "sample": true,
+   "stitches": 13525,
+   "colors": 8,
+   "stops": 13,
+   "minutes": 36.1,
+   "width": 56,
+   "height": 80.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 28
+  },
+  {
+   "id": "school-14-alarm-clock",
+   "title": "Alarm clock",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-14-alarm-clock.embroidr",
+   "thumb": "designs/thumbs/school-14-alarm-clock.webp",
+   "sample": true,
+   "stitches": 12265,
+   "colors": 7,
+   "stops": 21,
+   "minutes": 39.6,
+   "width": 70,
+   "height": 78.8,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 30
+  },
+  {
+   "id": "school-15-lunchbox",
+   "title": "Lunchbox",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-15-lunchbox.embroidr",
+   "thumb": "designs/thumbs/school-15-lunchbox.webp",
+   "sample": true,
+   "stitches": 11346,
+   "colors": 7,
+   "stops": 13,
+   "minutes": 30.1,
+   "width": 77.3,
+   "height": 80.4,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 16
+  },
+  {
+   "id": "school-16-scissors-glue",
+   "title": "Scissors glue",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-16-scissors-glue.embroidr",
+   "thumb": "designs/thumbs/school-16-scissors-glue.webp",
+   "sample": true,
+   "stitches": 9635,
+   "colors": 6,
+   "stops": 22,
+   "minutes": 35.5,
+   "width": 74.4,
+   "height": 80.7,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 26
+  },
+  {
+   "id": "school-17-notebook",
+   "title": "Notebook",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-17-notebook.embroidr",
+   "thumb": "designs/thumbs/school-17-notebook.webp",
+   "sample": true,
+   "stitches": 12998,
+   "colors": 8,
+   "stops": 24,
+   "minutes": 43.8,
+   "width": 61.8,
+   "height": 79.6,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 34
+  },
+  {
+   "id": "school-18-owl-crest",
+   "title": "Owl crest",
+   "tags": [
+    "school"
+   ],
+   "file": "designs/samples/school-18-owl-crest.embroidr",
+   "thumb": "designs/thumbs/school-18-owl-crest.webp",
+   "sample": true,
+   "stitches": 15488,
+   "colors": 9,
+   "stops": 24,
+   "minutes": 48.2,
+   "width": 75.3,
+   "height": 80.1,
+   "hoop": {
+    "w": 100,
+    "h": 100
+   },
+   "shapes": 37
   }
  ]
 }

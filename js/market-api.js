@@ -2,7 +2,10 @@
    EMBROIDERY LABS - js/market-api.js
    One door to the marketplace, the same method names for both backends:
 
-     MarketAPI.list({ sort: 'new'|'top', tag, q, cursor })  -> { items: [Item], next }
+     MarketAPI.list({ sort: 'trending'|'new'|'top', tag, q, cursor })  -> { items: [Item], next }
+                                  new: newest first (the default). top: most stars of all time.
+                                  trending: most stars given in the last 7 days (an unstar takes one back),
+                                  then all-time stars, then newest; designs without stars this week follow.
      MarketAPI.get(id)            -> Item
      MarketAPI.file(id)           -> the .embroidr JSON (rejects code 'locked' when it may not be opened)
      MarketAPI.publish(body)      -> Item      body: { title, description, tags, mode, priceKeys, visibility,
@@ -23,9 +26,12 @@
    'not-found', 'forbidden', 'bad-request', 'too-large', 'storage', 'network').
 
    apiBase set   -> the server (server/, cookie session, JSON).
-   apiBase null  -> a DEMO backend kept in this browser (localStorage 'el-market-demo-v1'), seeded from
+   apiBase null  -> a DEMO backend kept in this browser (localStorage 'el-market-demo-v2'), seeded from
                     designs/index.json: the starter designs belong to the house account 'embroidr' (all free,
                     except two that cost keys and one that is show only), the visitor is 'you'.
+                    Stars are s.stars[designId] = [userId], and when each was given s.starAt[designId][userId]
+                    (ms; for trending). A star without a time (saved before starAt existed) counts as older
+                    than a week.
    Needs js/market-rules.js (window.MarketRules) and, for apiBase, js/config.js. No DOM.
    ========================================================================== */
 (function () {
@@ -53,7 +59,7 @@
   function err(status, code, message) { return fail(status, code, message || MESSAGES[code] || 'Something went wrong.'); }
 
   /* ---------- tags people can pick -------------------------------------------------- */
-  var TAGS = ['people', 'anime', 'flowers', 'bugs', 'animals', 'nature', 'food', 'text', 'patches', 'cute', 'retro', 'logos'];
+  var TAGS = ['people', 'anime', 'flowers', 'school', 'bugs', 'animals', 'nature', 'food', 'text', 'patches', 'cute', 'retro', 'logos'];
   var TAG_FROM_SEED = { portrait: 'people', flower: 'flowers', insect: 'bugs' };
   function cleanTags(list) {
     var out = [];
@@ -97,10 +103,11 @@
     Object.keys(o).forEach(function (k) { if (o[k] != null && o[k] !== '') parts.push(encodeURIComponent(k) + '=' + encodeURIComponent(o[k])); });
     return parts.length ? '?' + parts.join('&') : '';
   }
+  var SORTS = ['trending', 'new', 'top'], WEEK = 7 * 86400000;
   var server = {
     list: function (o) {
       o = o || {};
-      return call('GET', '/api/market' + qs({ sort: o.sort === 'top' ? 'top' : 'new', tag: o.tag || '', q: o.q || '', cursor: o.cursor || '' })).then(function (d) {
+      return call('GET', '/api/market' + qs({ sort: SORTS.indexOf(o.sort) !== -1 ? o.sort : 'new', tag: o.tag || '', q: o.q || '', cursor: o.cursor || '' })).then(function (d) {
         return { items: (d && Array.isArray(d.items) ? d.items : []).map(absThumb), next: d ? d.next || null : null };
       });
     },
@@ -130,7 +137,7 @@
   /* ======================================================================
      DEMO: everything in this browser
      ====================================================================== */
-  var KEY = 'el-market-demo-v1', FILE_KEY = KEY + ':file:', PAGE = 24, DAY = 86400000;
+  var KEY = 'el-market-demo-v2', FILE_KEY = KEY + ':file:', PAGE = 24, DAY = 86400000;
   var memory = null, memoryFiles = {};          /* when localStorage is off: this page only */
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
   function lsSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
@@ -180,7 +187,9 @@
       { id: 'u-you', handle: 'you', name: 'You', avatar: null, joined: ymd(now - 40 * DAY), rank: 4 }
     ];
     var s = { v: 1, me: 'u-you', users: users, designs: [], stars: {}, unlocks: {}, spent: {}, retired: {}, activity: {}, sewout: [] };
-    var list = index && Array.isArray(index.designs) ? index.designs : [];
+    var all = index && Array.isArray(index.designs) ? index.designs : [];
+    /* the sample designs (anime, flowers, school) go in first, so they are older than the starters */
+    var list = all.filter(function (d) { return d && d.sample; }).concat(all.filter(function (d) { return d && !d.sample; }));
     list.forEach(function (d, i) {
       if (!d || !/^[a-z0-9-]+$/.test(d.id) || typeof d.title !== 'string') return;
       var m = SEED_MODES[d.id] || { mode: 'free', priceKeys: 0 };
@@ -190,7 +199,7 @@
         mode: m.mode, priceKeys: m.priceKeys, visibility: 'public', owner: 'u-house',
         thumb: d.thumb || null, file: d.file || ('designs/' + d.id + '.embroidr'),
         stats: { stitches: d.stitches, colors: d.colors, width: d.width, height: d.height },
-        seedStars: SEED_STARS[d.id] || 20, createdAt: iso(t), updatedAt: iso(t)
+        seedStars: SEED_STARS[d.id] || (d.sample ? 3 + Math.floor(r() * 40) : 20), createdAt: iso(t), updatedAt: iso(t)
       });
     });
     var t2 = now - 5 * DAY;
@@ -200,6 +209,13 @@
     });
     memoryFiles['star-patch'] = starPatch();
     s.stars = { 'anime-girl': ['u-you', 'u-mira'], sunflower: ['u-you', 'u-kenji'], 'star-patch': ['u-mira', 'u-kenji'], bee: ['u-mira'] };
+    /* when they were given: some this week (trending), the rest earlier */
+    s.starAt = {
+      'anime-girl': { 'u-you': now - 20 * DAY, 'u-mira': now - 12 * DAY },
+      sunflower: { 'u-you': now - 6 * DAY, 'u-kenji': now - 30 * DAY },
+      'star-patch': { 'u-mira': now - 2 * DAY, 'u-kenji': now - 1 * DAY },
+      bee: { 'u-mira': now - 3 * DAY }
+    };
     /* activity: the house account sews most days, the visitor a little lately */
     function act(uid, days, chance, peak) {
       var a = s.activity[uid] = {};
@@ -239,6 +255,10 @@
   function userById(s, id) { for (var i = 0; i < s.users.length; i++) if (s.users[i].id === id) return s.users[i]; return null; }
   function userByHandle(s, h) { h = String(h || '').toLowerCase(); for (var i = 0; i < s.users.length; i++) if (s.users[i].handle === h) return s.users[i]; return null; }
   function designById(s, id) { for (var i = 0; i < s.designs.length; i++) if (s.designs[i].id === id) return s.designs[i]; return null; }
+  function starsThisWeek(s, d, since) {
+    var at = (s.starAt && s.starAt[d.id]) || {};
+    return (s.stars[d.id] || []).filter(function (uid) { return typeof at[uid] === 'number' && at[uid] >= since; }).length;
+  }
   function starsOf(s, d) { return (d.seedStars || 0) + ((s.stars[d.id] || []).length); }
   function starsReceived(s, uid) {
     var n = s.retired[uid] || 0;
@@ -360,16 +380,20 @@
       o = o || {};
       return run(function (s) {
         var q = String(o.q || '').toLowerCase().trim(), tag = String(o.tag || '').toLowerCase();
-        var items = s.designs.filter(function (d) {
+        var designs = s.designs.filter(function (d) {
           if (d.visibility !== 'public') return false;
           if (tag && d.tags.indexOf(tag) === -1) return false;
           if (!q) return true;
           var owner = userById(s, d.owner) || {};
           return (d.title + ' ' + d.tags.join(' ') + ' ' + (owner.handle || '') + ' ' + (owner.name || '')).toLowerCase().indexOf(q) !== -1;
-        }).map(function (d) { return toItem(s, d); });
-        items.sort(o.sort === 'top'
-          ? function (a, b) { return b.stars - a.stars || (b.createdAt < a.createdAt ? -1 : 1); }
-          : function (a, b) { return a.createdAt === b.createdAt ? 0 : b.createdAt < a.createdAt ? -1 : 1; });
+        });
+        var since = Date.now() - WEEK, week = {};
+        designs.forEach(function (d) { week[d.id] = starsThisWeek(s, d, since); });
+        var items = designs.map(function (d) { return toItem(s, d); });
+        function newer(a, b) { return a.createdAt === b.createdAt ? (a.id < b.id ? 1 : a.id > b.id ? -1 : 0) : b.createdAt < a.createdAt ? -1 : 1; }
+        items.sort(o.sort === 'top' ? function (a, b) { return b.stars - a.stars || newer(a, b); }
+          : o.sort === 'trending' ? function (a, b) { return week[b.id] - week[a.id] || b.stars - a.stars || newer(a, b); }
+          : newer);
         var at = Math.max(0, parseInt(o.cursor, 10) || 0);
         return { items: items.slice(at, at + PAGE), next: at + PAGE < items.length ? String(at + PAGE) : null };
       });
@@ -412,7 +436,7 @@
         s.retired[d.owner] = (s.retired[d.owner] || 0) + starsOf(s, d);      /* stars received stay received */
         var u = 0; Object.keys(s.unlocks).forEach(function (who) { var l = s.unlocks[who], i = l.indexOf(id); if (i !== -1) { l.splice(i, 1); u++; } });
         s.retiredUnlocks = s.retiredUnlocks || {}; s.retiredUnlocks[d.owner] = (s.retiredUnlocks[d.owner] || 0) + u;
-        s.designs = s.designs.filter(function (x) { return x !== d; }); delete s.stars[id];
+        s.designs = s.designs.filter(function (x) { return x !== d; }); delete s.stars[id]; if (s.starAt) delete s.starAt[id];
         commit(s); lsDel(FILE_KEY + id); delete memoryFiles[id];
         return { ok: true };
       });
@@ -423,7 +447,7 @@
         if (!d || d.visibility !== 'public') throw err(404, 'not-found');
         if (d.owner === s.me) throw err(400, 'own-design', 'You cannot star your own design.');
         var l = s.stars[id] || (s.stars[id] = []);
-        if (l.indexOf(s.me) === -1) { l.push(s.me); bump(s, s.me, 'star-given'); claimSewout(s, d.owner); commit(s); }
+        if (l.indexOf(s.me) === -1) { l.push(s.me); s.starAt = s.starAt || {}; (s.starAt[id] = s.starAt[id] || {})[s.me] = Date.now(); bump(s, s.me, 'star-given'); claimSewout(s, d.owner); commit(s); }
         return { stars: starsOf(s, d), starred: true };
       });
     },
@@ -432,7 +456,7 @@
         var d = designById(s, id);
         if (!d) throw err(404, 'not-found');
         var l = s.stars[id] || [], i = l.indexOf(s.me);
-        if (i !== -1) { l.splice(i, 1); commit(s); }
+        if (i !== -1) { l.splice(i, 1); if (s.starAt && s.starAt[id]) delete s.starAt[id][s.me]; commit(s); }
         return { stars: starsOf(s, d), starred: false };
       });
     },
